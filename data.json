@@ -2232,6 +2232,173 @@
         "itemId": "Pumpkin Trophy 5",
         "wheel": "Items/Special/Trophies",
         "model": "media/models/item-pumpkin-trophy-5.glb"
+      },
+      {
+        "id": "candy-cane",
+        "name": "Candy Cane",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Candy Cane",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-candy-cane.glb",
+        "autoEffect": "A climbing hook you can lick. Hook its crook over an edge and hold the trigger to hang and swing; put it to your mouth for a burst of speed and spring - it gets smaller every lick."
+      },
+      {
+        "id": "christmas-cracker",
+        "name": "Christmas Cracker",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Christmas Cracker",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-christmas-cracker.glb",
+        "autoEffect": "A Christmas cracker. Hold one end and have a friend pull the other (or pull it yourself, or hold the trigger) - BANG! Confetti, a joke, and a paper crown for you both."
+      },
+      {
+        "id": "frost-wand",
+        "name": "Frost Wand",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Frost Wand",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-frost-wand.glb",
+        "autoEffect": "A wand with a snowflake star that makes ICE. Hold the trigger and point it at the ground, a wall or a ramp - a strip of real slippery ice grows where it lands, and anyone can slide on it. It melts after a while."
+      },
+      {
+        "id": "ice-skates",
+        "name": "Ice Skates",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Ice Skates",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-ice-skates.glb",
+        "autoEffect": "Ice skates for your hands - they come as a pair. Hold them blade-down on ice or snow and glide; push out sideways to skate, stroke back to scoot."
+      },
+      {
+        "id": "string-light-slingshot",
+        "name": "String Light Slingshot",
+        "description": "",
+        "subcategory": "Weapons",
+        "auto": true,
+        "itemId": "String Light Slingshot",
+        "wheel": "Items/Weapons",
+        "model": "media/models/item-string-light-slingshot.glb",
+        "autoEffect": "A slingshot wound with Christmas lights. Pull the pouch back with your other hand and let go (or press the trigger) to fire glowing bulbs that pop into coloured light."
+      },
+      {
+        "id": "snowball-launcher",
+        "name": "Snowball Launcher",
+        "description": "",
+        "subcategory": "Weapons",
+        "auto": true,
+        "itemId": "Snowball Launcher",
+        "wheel": "Items/Weapons",
+        "model": "media/models/item-snowball-launcher.glb",
+        "autoEffect": "Push its nose into snow to load it, then fire snowballs with the trigger. In a war, they hit for real."
+      },
+      {
+        "id": "wreath-grapple",
+        "name": "Wreath Grapple",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Wreath Grapple",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-wreath-grapple.glb",
+        "autoEffect": "A grappling hook with a wreath on the end. Hold the trigger: it flies out, catches on what it hits and reels you in - let go to swing free."
+      },
+      {
+        "id": "snowboard",
+        "name": "Snowboard",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Snowboard",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-snowboard.glb"
+      },
+      {
+        "id": "sled",
+        "name": "Sled",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Sled",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-sled.glb"
+      },
+      {
+        "id": "snow-globe",
+        "name": "Snow Globe",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Snow Globe",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-snow-globe.glb"
+      },
+      {
+        "id": "jingle-bells",
+        "name": "Jingle Bells",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Jingle Bells",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-jingle-bells.glb"
+      },
+      {
+        "id": "sparkler",
+        "name": "Sparkler",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Sparkler",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-sparkler.glb"
+      },
+      {
+        "id": "hot-cocoa",
+        "name": "Hot Cocoa",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Hot Cocoa",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-hot-cocoa.glb"
+      },
+      {
+        "id": "snowball-maker",
+        "name": "Snowball Maker",
+        "description": "",
+        "subcategory": "Weapons",
+        "auto": true,
+        "itemId": "Snowball Maker",
+        "wheel": "Items/Weapons",
+        "model": "media/models/item-snowball-maker.glb"
+      },
+      {
+        "id": "snow-shovel",
+        "name": "Snow Shovel",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Snow Shovel",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-snow-shovel.glb"
+      },
+      {
+        "id": "flying-sleigh",
+        "name": "Flying Sleigh",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Flying Sleigh",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-flying-sleigh.glb"
       }
     ],
     "cosmetics": [
@@ -3872,6 +4039,94 @@
         "wheel": "Cosmetics/Badge",
         "model": "media/models/item-coal-buttons.glb",
         "autoEffect": "A cosmetic you wear as a badge. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "frost-leaves",
+        "name": "Frost Leaves",
+        "description": "",
+        "subcategory": "Leaves",
+        "auto": true,
+        "itemId": "Frost Leaves",
+        "wheel": "Cosmetics/Leaves",
+        "model": "media/models/item-frost-leaves.glb",
+        "autoEffect": "A cosmetic you wear instead of your leaves. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "case-hair",
+        "name": "Case Hair",
+        "description": "",
+        "subcategory": "Head",
+        "auto": true,
+        "itemId": "Case Hair",
+        "wheel": "Cosmetics/Head",
+        "model": "media/models/item-case-hair.glb",
+        "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "case-beard",
+        "name": "Case Beard",
+        "description": "",
+        "subcategory": "Face",
+        "auto": true,
+        "itemId": "Case Beard",
+        "wheel": "Cosmetics/Face",
+        "model": "media/models/item-case-beard.glb",
+        "autoEffect": "A cosmetic you wear on your face. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "case-moustache",
+        "name": "Case Moustache",
+        "description": "",
+        "subcategory": "Nose",
+        "auto": true,
+        "itemId": "Case Moustache",
+        "wheel": "Cosmetics/Nose",
+        "model": "media/models/item-case-moustache.glb",
+        "autoEffect": "A cosmetic you wear on your nose. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "darren-hair",
+        "name": "Darren Hair",
+        "description": "",
+        "subcategory": "Head",
+        "auto": true,
+        "itemId": "Darren Hair",
+        "wheel": "Cosmetics/Head",
+        "model": "media/models/item-darren-hair.glb",
+        "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "forrest-hair",
+        "name": "Forrest Hair",
+        "description": "",
+        "subcategory": "Head",
+        "auto": true,
+        "itemId": "Forrest Hair",
+        "wheel": "Cosmetics/Head",
+        "model": "media/models/item-forrest-hair.glb",
+        "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "forrest-glasses",
+        "name": "Forrest Glasses",
+        "description": "",
+        "subcategory": "Face",
+        "auto": true,
+        "itemId": "Forrest Glasses",
+        "wheel": "Cosmetics/Face",
+        "model": "media/models/item-forrest-glasses.glb",
+        "autoEffect": "A cosmetic you wear on your face. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "joe-hair",
+        "name": "Joe Hair",
+        "description": "",
+        "subcategory": "Head",
+        "auto": true,
+        "itemId": "Joe Hair",
+        "wheel": "Cosmetics/Head",
+        "model": "media/models/item-joe-hair.glb",
+        "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
       }
     ],
     "maps": [
@@ -5593,5 +5848,5 @@
   "petsConfig": {
     "mutationsPublic": true
   },
-  "modelsVersion": "20261110234941"
+  "modelsVersion": "20261208043749"
 }
