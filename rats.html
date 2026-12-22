@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- BARK-SEO-START -->
+  <meta name="description" content="Watch the Rat Choir live, pick the next song and change what the rats wear." />
+  <link rel="canonical" href="https://bark-vr.com/rats" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bark-vr.com/rats" />
+  <meta property="og:title" content="Rat Choir | BARKVR" />
+  <meta property="og:description" content="Watch the Rat Choir live, pick the next song and change what the rats wear." />
+  <meta property="og:image" content="https://bark-vr.com/logo-wide.png" />
+  <meta property="og:site_name" content="BARKVR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rat Choir | BARKVR" />
+  <meta name="twitter:description" content="Watch the Rat Choir live, pick the next song and change what the rats wear." />
+  <meta name="twitter:image" content="https://bark-vr.com/logo-wide.png" />
+  <meta name="theme-color" content="#e63946" />
+  <!-- BARK-SEO-END -->
+  <title>Rat Choir | BARKVR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css?v=35" />
+  <script src="season.js?v=3"></script>
+  <style>
+    /* Page-local styles for the rat choir (kept out of the global sheet). */
+    [hidden] { display:none !important; }
+    .rt-top { position:relative; overflow:hidden; padding:120px 0 28px; }
+    .rt-head { position:relative; z-index:1; }
+    .rt-head h1 { font-family:var(--font-allcaps); font-size:clamp(2.6rem,7vw,4.6rem); letter-spacing:.04em; line-height:1; font-weight:400; }
+    .rt-head p { margin-top:.6rem; font-size:1.1rem; color:var(--cr-meta, #9fb0c0); max-width:38rem; }
+    .rt-main { position:relative; z-index:1; padding-bottom:80px; }
+    .rt-main h2 { font-family:var(--font-display); font-weight:400; font-size:1.9rem; letter-spacing:.04em; line-height:1.1; }
+    .rt-closed { padding:1rem 1.2rem; border-radius:10px; margin-bottom:1.2rem; background:var(--cr-raised, #16202b); border:1px solid var(--cr-line-strong, #2b3a49); font-weight:600; }
+    .rt-show { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1.1rem; align-items:stretch; }
+    .rt-show.no-video { grid-template-columns:minmax(0,1fr); }
+    .rt-video { aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; align-self:start; }
+    .rt-video iframe { width:100%; height:100%; border:0; display:block; }
+    .rt-card { background:var(--cr-card, #0e141b); border:1px solid var(--cr-line, #202a36); border-radius:12px; padding:1.1rem 1.2rem; }
+    .rt-card h2 { font-size:1.35rem; color:var(--cr-meta, #9fb0c0); }
+    .rt-card h2 ~ h2 { margin-top:1.1rem; }
+    .rt-now { font-size:1.3rem; font-weight:700; line-height:1.25; color:var(--cr-strong, #e6edf3); overflow-wrap:anywhere; }
+    .rt-by, .rt-hint { color:var(--cr-meta, #9fb0c0); font-size:.92rem; }
+    .rt-line { margin:.3rem 0 .3rem 1.3rem; overflow-wrap:anywhere; }
+    .rt-line li { padding:.12rem 0; }
+    .rt-row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+    .rt-card .rt-row { margin:.9rem 0 .7rem; }
+    .rt-between { justify-content:space-between; }
+    .rt-part { margin-top:3rem; scroll-margin-top:90px; }
+    .rt-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.5rem 1.05rem; border-radius:8px; font:inherit; font-weight:600; cursor:pointer;
+              background:var(--cr-raised, #16202b); color:var(--cr-strong, #e6edf3); border:1px solid var(--cr-line-strong, #2b3a49); }
+    .rt-btn:hover:not(:disabled) { background:var(--cr-raised-hover, #1d2a37); border-color:var(--accent, #3a4d60); }
+    .rt-btn:disabled { opacity:.5; cursor:default; }
+    .rt-main-btn { background:var(--accent, #00e5ff); border-color:var(--accent, #00e5ff); color:var(--cr-on-accent, #04121a); }
+    .rt-main-btn:hover:not(:disabled) { background:var(--accent, #00e5ff); filter:brightness(1.12); }
+    .rt-btn:focus-visible, .rt-search input:focus-visible, .rt-file:focus-within { outline:3px solid var(--accent2, #ff3cac); outline-offset:2px; }
+    .rt-search { margin:.9rem 0 .7rem; }
+    .rt-search input[type=search] { flex:1 1 240px; min-height:44px; padding:.5rem .9rem; border-radius:8px; font:inherit; color:var(--cr-strong, #e6edf3);
+                       background:var(--cr-card, #0e141b); border:1px solid var(--cr-line-strong, #2b3a49); }
+    .rt-search input::placeholder { color:var(--cr-meta, #9fb0c0); opacity:1; }
+    .rt-file { position:relative; overflow:hidden; }
+    .rt-file input { position:absolute; inset:0; opacity:0; cursor:pointer; font-size:0; }
+    .rt-hits { list-style:none; margin:.4rem 0 1rem; padding:0; border-top:1px solid var(--cr-line, #202a36); }
+    .rt-hits li { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid var(--cr-line, #202a36); }
+    .rt-hits span { min-width:0; overflow-wrap:anywhere; }
+    .rt-hits strong { color:var(--cr-strong, #e6edf3); display:block; line-height:1.3; }
+    .rt-hits small { color:var(--cr-meta, #9fb0c0); font-size:.85rem; }
+    .rt-hits .rt-btn { flex:none; }
+    .rt-sets { list-style:none; margin:.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:1.1rem; }
+    .rt-sets li { background:var(--cr-card, #0e141b); border:1px solid var(--cr-line, #202a36); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .rt-sets li.is-on { border-color:var(--accent, #00e5ff); }
+    .rt-pic { aspect-ratio:960/322; background:var(--cr-raised, #16202b); }
+    .rt-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+    .rt-sets div + div { display:flex; gap:.8rem; align-items:center; justify-content:space-between; padding:.6rem .8rem; }
+    .rt-sets strong { min-width:0; overflow-wrap:anywhere; color:var(--cr-strong, #e6edf3); }
+    .rt-sets .rt-btn { flex:none; }
+    .rt-toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); z-index:300; max-width:min(92vw,34rem); padding:.8rem 1.2rem; border-radius:10px; font-weight:600;
+                background:var(--cr-strong, #e6edf3); color:#0a1410; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+    .rt-toast.is-up { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:900px) { .rt-show { grid-template-columns:minmax(0,1fr); } .rt-top { padding-top:96px; } }
+    @media (prefers-reduced-motion:reduce) { .rt-toast { transition:none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="logo.png" alt="BARKVR" class="nav-logo-img" />
+    </a>
+    <div class="nav-links">
+      <a href="/#about">ABOUT US</a>
+      <a href="/games">GAMES</a>
+      <a href="/store">STORE</a>
+      <a href="/extras">EXTRAS</a>
+      <a href="/database">INDEX</a>
+      <a href="/players">PLAYERS</a>
+      <a href="/community">COMMUNITY</a>
+      <a href="/creations">CREATIONS</a>
+      <a href="/rats" class="active">RATS</a>
+      <a href="/careers">HIRING</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/#about" onclick="toggleMenu()">ABOUT US</a>
+    <a href="/games" onclick="toggleMenu()">GAMES</a>
+    <a href="/store" onclick="toggleMenu()">STORE</a>
+    <a href="/extras" onclick="toggleMenu()">EXTRAS</a>
+    <a href="/database" onclick="toggleMenu()">INDEX</a>
+    <a href="/players" onclick="toggleMenu()">PLAYERS</a>
+      <a href="/community" onclick="toggleMenu()">COMMUNITY</a>
+      <a href="/creations" onclick="toggleMenu()">CREATIONS</a>
+      <a href="/rats" onclick="toggleMenu()">RATS</a>
+    <a href="/careers" onclick="toggleMenu()">HIRING</a>
+  </div>
+
+  <section class="rt-top">
+    <div class="hero-bg"><div class="grid-overlay"></div><div class="glow glow-1"></div></div>
+    <div class="container rt-head">
+      <h1>RAT CHOIR</h1>
+      <p>A choir of rats, singing live around the clock. You pick the songs and what they wear.</p>
+    </div>
+  </section>
+
+  <main class="container rt-main">
+    <p class="rt-closed" id="rtClosed" role="status" hidden></p>
+
+    <section class="rt-show" id="rtShow" aria-label="The stream">
+      <div class="rt-video" id="rtVideo"></div>
+      <div class="rt-card">
+        <h2>Singing now</h2>
+        <p class="rt-now" id="rtNow">Loading...</p>
+        <p class="rt-by" id="rtBy"></p>
+        <h2>Up next</h2>
+        <ol class="rt-line" id="rtLine"></ol>
+        <p class="rt-hint" id="rtEmpty" hidden>Nobody has asked for anything, so the rats pick.</p>
+        <div class="rt-row">
+          <button class="rt-btn" id="rtSkip" type="button">Vote to skip</button>
+          <button class="rt-btn" id="rtCancel" type="button" hidden>Take back my last song</button>
+        </div>
+        <p class="rt-hint">The video runs a little behind this list.</p>
+      </div>
+    </section>
+
+    <section class="rt-part" id="songs">
+      <h2>Pick a song</h2>
+      <form class="rt-row rt-search" id="rtForm">
+        <input id="rtQ" type="search" maxlength="80" placeholder="Search for a song" aria-label="Search for a song" autocomplete="off" />
+        <button class="rt-btn rt-main-btn" type="submit">Search</button>
+        <label class="rt-btn rt-file">Send a MIDI file<input type="file" id="rtMidi" accept=".mid,.midi,audio/midi" /></label>
+      </form>
+      <p class="rt-hint" id="rtFound">Rat World songs</p>
+      <ul class="rt-hits" id="rtHits"></ul>
+      <button class="rt-btn" id="rtMore" type="button" hidden>Show more</button>
+    </section>
+
+    <section class="rt-part" id="outfits">
+      <div class="rt-row rt-between">
+        <h2>Outfits</h2>
+        <a class="rt-btn rt-main-btn" href="/rat-outfits">Draw your own set</a>
+      </div>
+      <p class="rt-hint" id="rtWear"></p>
+      <ul class="rt-sets" id="rtSets"></ul>
+    </section>
+  </main>
+  <div class="rt-toast" id="rtToast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="/" class="footer-logo">
+        <img src="logo.png" alt="BARKVR" class="footer-logo-img" />
+      </a>
+      <div class="footer-links">
+        <a href="/#about">About</a>
+        <a href="/games">Games</a>
+        <a href="/store">Store</a>
+        <a href="/extras">Extras</a>
+        <a href="/database">Index</a>
+        <a href="/players">Players</a>
+        <a href="/creations">Creations</a>
+        <a href="/rats">Rats</a>
+        <a href="/careers">Hiring</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+      <p class="footer-copy" data-text-key="footer_copy">© 2026 BARKVR. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="main.js?v=13"></script>
+  <script src="editor.js?v=37"></script>
+  <script src="rats-api.js?v=1"></script>
+  <script src="rats.js?v=1"></script>
+</body>
+</html>
