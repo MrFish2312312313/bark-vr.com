@@ -92,7 +92,7 @@
       const b = make('button', { type: 'button', className: 'rt-btn', textContent: 'Put it on' }); b.setAttribute('aria-label', `Put on ${s.name}`);
       b.onclick = () => press(b, async () => `The rats are changing into ${(await call('wear', { id: s.id })).name}.`);
       const img = make('img', { alt: '', loading: 'lazy', src: await picture(s.id) }); img.onerror = () => img.remove();
-      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('strong', { textContent: s.name }), b)); li.dataset.id = s.id; return li;
+      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('span', {}, make('strong', { textContent: s.name }), ...(s.by ? [make('small', { textContent: `Made by ${s.by}` })] : [])), b)); li.dataset.id = s.id; return li;
     })));
     marks();
   }
@@ -100,7 +100,7 @@
     const o = state && state.outfits; if (!o) return;
     for (const li of $('rtSets').children) {
       const on = o.on && li.dataset.id === o.id, b = li.querySelector('button');
-      li.classList.toggle('is-on', on); b.hidden = !o.on || !o.open; b.textContent = on && !o.shuffle ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on);
+      li.classList.toggle('is-on', on); b.hidden = !o.on || !o.open; b.textContent = on ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on);
     }
   }
 
