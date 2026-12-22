@@ -17,6 +17,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
 #ctl .in{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 40px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 12px}.chips [aria-pressed=true]{background:#14686f;color:#fff}
 .col{display:flex;align-items:center;gap:12px;margin:8px 0}.col input{width:64px;height:44px;padding:0;border:2px solid var(--ink);border-radius:6px;background:none;cursor:pointer;flex:none}
 .name{border:2px solid var(--ink);background:#fff8ea;width:100%}#code{width:100%;height:78px;margin-top:10px;border:2px solid var(--ink);border-radius:6px;background:#fff8ea;font:13px/1.35 ui-monospace,Consolas,monospace;padding:8px;resize:none;color:var(--ink)}
+#picbox{width:100%;background:#0f3b40;border-radius:6px;padding:12px}#picbox p{margin:0 0 6px}#picbox input{flex:1}#picput{background:#e9b23c;color:var(--ink)}#picput:hover{background:#ffc861}#big.over{outline:4px dashed #ffc861;outline-offset:-4px}
 #byl{display:block;margin-top:12px}#acct small{display:block;margin-top:4px;font-size:14px}#mysets{list-style:none;margin:0 0 12px;padding:0}#mysets li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #d9b981}#mysets span{flex:1 1 130px;overflow-wrap:anywhere}#mysets small{display:block;font-size:13px}#keep{background:#14686f}#keep:hover{background:#0f565c}#login{margin-top:12px}#gbtn{min-height:44px;color-scheme:light}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:var(--sand);cursor:pointer}.btn:hover{background:#e2c08a}.btn input{position:absolute;opacity:0;width:1px;height:1px}.btn:focus-within{outline:3px solid #12777f}.go{background:var(--wine);color:#fff1d8;width:100%;margin-top:10px}.go:hover{background:#8a1022}#msg{min-height:24px;margin:8px 0 0}ol{margin:8px 0;padding-left:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:14px}.card{background:#0f3b40;border-radius:6px;padding:12px}.card canvas{border-radius:4px}.card p{margin:8px 0;overflow-wrap:anywhere}.card .yes{background:#e9b23c;color:var(--ink)}.card .yes:hover{background:#ffc861}
@@ -24,7 +25,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
 @media(max-width:820px){#stage .in,.draw #stage .in,#ctl .in{grid-template-columns:minmax(0,1fr)}.draw #line{grid-template-columns:repeat(4,minmax(0,1fr))}#stage .in{gap:14px}}
 </style></head><body>
 <header class="band"><div class="in"><a id="home" href="/rats" hidden>Back to the choir</a><h1>Rat Outfit Maker</h1><div class="row"><select id="from" aria-label="Start from a set"></select><button id="rand">Surprise me</button><button id="undo" disabled>Undo</button></div></div></header>
-<section id="stage" class="dark band"><div class="in"><div id="who"><div class="row tabs" role="group" aria-label="How to dress them"><button id="tdraw">Draw</button><button id="tparts">Ready-made parts</button><h2 id="role"></h2></div><canvas id="big" width="1600" height="1140" style="margin-top:10px"></canvas><div class="row" id="areas" role="group" aria-label="What to paint"></div><div class="row" id="hats" role="group" aria-label="Hat"></div></div><div class="row" id="tools"><button data-t="brush">Brush</button><button data-t="fill">Fill</button><button data-t="rub">Eraser</button><button data-t="drop">Pick color</button><div id="mix"><canvas id="sv" width="256" height="128" tabindex="0" role="application" aria-label="Shade. Use the arrow keys"></canvas><div id="mixr"><input type="range" id="hue" min="0" max="360" step="1" value="356" aria-label="Color"><div class="row"><span id="chip"></span><input id="hex" value="#c1121f" maxlength="7" size="8" spellcheck="false" aria-label="Color code"></div></div></div><div id="sw"></div><label class="sw">Size<input type="range" id="size" min="3" max="120" value="22"></label><label class="sw"><input type="checkbox" id="inside">Keep in bounds</label><label class="sw"><input type="checkbox" id="auto" checked>Auto shading</label><button id="bare">Bare rat</button><button id="wipe">Clear drawing</button><button id="copyall">Copy to every rat</button></div><div id="line" role="group" aria-label="Pick a rat"></div></div></section>
+<section id="stage" class="dark band"><div class="in"><div id="who"><div class="row tabs" role="group" aria-label="How to dress them"><button id="tdraw">Draw</button><button id="tparts">Ready-made parts</button><h2 id="role"></h2></div><canvas id="big" width="1840" height="1140" style="margin-top:10px"></canvas><div class="row" id="areas" role="group" aria-label="What to paint"></div><div class="row" id="hats" role="group" aria-label="Hat"></div></div><div class="row" id="tools"><button data-t="brush">Brush</button><button data-t="fill">Fill</button><button data-t="rub">Eraser</button><button data-t="drop">Pick color</button><button id="addpic">Add picture</button><input type="file" id="picfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><div id="picbox" hidden><p id="pichint"></p><label class="sw">Picture size<input type="range" id="picsize" min="0" max="100" step="0.5"></label><label class="sw">Turn<input type="range" id="picturn" min="-180" max="180"></label><div class="row"><button id="picput">Put it on</button><button id="picrub">Erase parts</button><button id="piccut">Cut out background</button><button id="picflip">Flip</button><button id="picoff">Remove picture</button></div></div><div id="mix"><canvas id="sv" width="256" height="128" tabindex="0" role="application" aria-label="Shade. Use the arrow keys"></canvas><div id="mixr"><input type="range" id="hue" min="0" max="360" step="1" value="356" aria-label="Color"><div class="row"><span id="chip"></span><input id="hex" value="#c1121f" maxlength="7" size="8" spellcheck="false" aria-label="Color code"></div></div></div><div id="sw"></div><label class="sw">Size<input type="range" id="size" min="3" max="120" value="22"></label><label class="sw"><input type="checkbox" id="inside">Keep in bounds</label><label class="sw"><input type="checkbox" id="auto" checked>Auto shading</label><button id="bare">Bare rat</button><button id="wipe">Clear drawing</button><button id="copyall">Copy to every rat</button></div><div id="line" role="group" aria-label="Pick a rat"></div></div></section>
 <main id="ctl" class="band"><div class="in"><section id="parts" aria-label="Clothes"></section><section aria-label="Colors and code"><div id="colors"></div><button id="spread">Give these colors to every rat</button>
 <h3>The big rat's suit</h3><label class="col"><input type="color" id="king"><span>Suit color</span></label>
 <h3 id="sendh">Send it in</h3><input class="name" id="name" maxlength="28" placeholder="Name your set" aria-label="Name your set" autocomplete="off"><div id="acct" hidden><label id="byl">Made by<input class="name" id="by" maxlength="24" placeholder="Your nickname" autocomplete="nickname"></label><small>Shows on the stream and the website. Use a nickname, not your full name.</small></div><button class="go" id="keep" hidden>Save to my sets</button><button class="go" id="save">Save my set</button><div id="login" hidden><p>Sign in with Google to save sets, change them later and send them in.</p><div id="gbtn"></div></div><p id="msg" role="status"></p><img id="pic" alt="Your set as a file" hidden>
@@ -185,7 +186,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       ];
       var CLASSIC = { id: "classic", name: "The Usual" };
       var BARE = { id: "bare", name: "No Clothes" };
-      var SHEET = [3200, 1140];
+      var SHEET = [3680, 1140];
       var text = (s) => new TextEncoder().encode(s);
       var be = (n) => [n >>> 24, n >>> 16 & 255, n >>> 8 & 255, n & 255];
       function crc(b) {
@@ -205,7 +206,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       }
       function peek(b) {
         const u = (i) => (b[i] << 24 | b[i + 1] << 16 | b[i + 2] << 8 | b[i + 3]) >>> 0;
-        if (b.length < 60 || u(0) !== 2303741511 || u(4) !== 218765834 || !(u(16) === SHEET[0] && u(20) === SHEET[1] || u(16) === 2400 && u(20) === 820)) return null;
+        if (b.length < 60 || u(0) !== 2303741511 || u(4) !== 218765834 || !([SHEET[0], 3200].includes(u(16)) && u(20) === SHEET[1] || u(16) === 2400 && u(20) === 820)) return null;
         for (let i = 8, n = 0; i + 12 <= b.length && n < 5e3; i += u(i) + 12, n++) if (u(i + 4) === 1950701684 && u(i) < 1e3 && String.fromCharCode(...b.slice(i + 8, i + 12)) === "rat\0") return String.fromCharCode(...b.slice(i + 12, i + 8 + u(i)));
         return null;
       }
@@ -218,8 +219,8 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
   var names = ["tux", "band", "rocker", "piano", "alpine", "bells", "synth", "robe", "gangster", "lumber", "punk", "sailor", "monk", "hawaii", "cowboy", "star"];
   var FITS = Object.fromEntries(names.map((n, i) => [n, i]));
   var COLS = 4;
-  var W = 1600;
-  var LEFT = 200;
+  var W = 1840;
+  var LEFT = 320;
   var TOP = 440;
   var H = 1140;
   var K = 0.5;
@@ -1511,18 +1512,17 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       sew,
       mask,
       split(img) {
-        const old = img.width === 2400;
+        const [ow, oh, ox, oy] = img.width === 2400 ? [600, 410, 160, 100] : img.width === 3200 ? [800, 570, 60, 0] : [cw, ch, 0, 0];
         return import_sets.default.ROLES.map((_, k) => {
           const c = document.createElement("canvas");
           c.width = cw;
           c.height = ch;
           const g = c.getContext("2d");
-          if (old) g.drawImage(img, k % 4 * 600, (k >> 2) * 410, 600, 410, 100, 100, 600, 410);
-          else g.drawImage(img, -(k % 4) * cw, -(k >> 2) * ch);
+          g.drawImage(img, k % 4 * ow, (k >> 2) * oh, ow, oh, ox, oy, ow, oh);
           return c;
         });
       },
-      // a sheet of drawings back into eight
+      // a sheet of drawings back into eight; sheets from before the canvas grew land where they were
       async change(set2) {
         const N = document.createElement("canvas");
         N.width = A.width;
@@ -1584,7 +1584,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
   var copyOf = (s) => JSON.parse(JSON.stringify(s));
   var HOST = location.pathname === "/outfits" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var SITE = !!window.RAT_SITE;
-  var CW = 800;
+  var CW = 920;
   var CH = 570;
   var bare = () => ({ top: 7, legs: 2, pat: 0, hat: 0, neck: 0, face: 0, c: ["#c1121f", "#fbf7ee", "#1f3b73", "#17171c", "#e9b23c"] });
   var set = { name: "", king: "#2b2f3a", fits: import_sets2.default.ROLES.map(bare) };
@@ -1639,7 +1639,11 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
     requestAnimationFrame(() => {
       queued = false;
       const o = set.fits[cur];
-      if (!stroke) paint($("big"), look(cur));
+      if (!stroke) {
+        paint($("big"), look(cur));
+        if (pict) overlay();
+      }
+      $("picbox").hidden = !pict;
       $("role").textContent = import_sets2.default.ROLES[cur];
       [...$("line").children].forEach((b, i) => {
         paint(b.firstChild, look(i));
@@ -1720,7 +1724,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
   var AREAS = [["all", "Whole rat"], ["face", "Face"], ["shirt", "Shirt"], ["pants", "Pants"], ["gloves", "Gloves"], ["tail", "Tail"], ["hat", "Hat"]];
   var area = "all";
   var masks = {};
-  var part = (x, y, X = x - 100, Y = y - 100) => ((X - 78) / 8) ** 2 + ((Y - 201) / 7) ** 2 < 1 ? "eye" : X > 408 - (Y - 230) * 0.2 && Y > 200 ? "tail" : Y > 334 || Y > 272 && X < 118 ? "gloves" : X < 172 - (Y - 140) * 0.2 - Math.max(0, Y - 245) * 1.1 ? "face" : X > 322 - Math.max(0, Y - 262) * 0.95 ? "pants" : "shirt";
+  var part = (x, y, X = x - 160, Y = y - 100) => ((X - 78) / 8) ** 2 + ((Y - 201) / 7) ** 2 < 1 ? "eye" : X > 408 - (Y - 230) * 0.2 && Y > 200 ? "tail" : Y > 334 || Y > 272 && X < 118 ? "gloves" : X < 172 - (Y - 140) * 0.2 - Math.max(0, Y - 245) * 1.1 ? "face" : X > 322 - Math.max(0, Y - 262) * 0.95 ? "pants" : "shirt";
   function maskOf(a) {
     const pixels = (c) => c.getContext("2d").getImageData(0, 0, CW, CH);
     if (a === "hat") {
@@ -1863,6 +1867,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
   }
   big.addEventListener("pointerdown", (e) => {
     if (mode !== "draw" || e.button || stroke) return;
+    if (pict) return grabPic(e);
     e.preventDefault();
     say("");
     const p = spot(e);
@@ -1904,10 +1909,274 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
   };
   big.addEventListener("pointerup", lift);
   big.addEventListener("pointercancel", lift);
+  var pict = null;
+  var hold = null;
+  var least = () => 24 / Math.max(pict.cv.width, pict.cv.height);
+  var most = () => 1500 / Math.max(pict.cv.width, pict.cv.height);
+  var toSlide = (s) => 100 * Math.log(s / least()) / Math.log(most() / least());
+  var fromSlide = (v) => least() * (most() / least()) ** (v / 100);
+  function placed() {
+    const c = blank(), g = c.getContext("2d"), p = pict;
+    g.imageSmoothingQuality = "high";
+    g.translate(p.x, p.y);
+    g.rotate(p.turn);
+    g.scale(p.size * p.flip, p.size);
+    g.drawImage(p.cv, -p.cv.width / 2, -p.cv.height / 2);
+    const m = $("inside").checked && maskOf(area);
+    if (m) {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = "destination-in";
+      g.drawImage(m, 0, 0);
+    }
+    return c;
+  }
+  var corners = () => {
+    const p = pict, w = p.cv.width * p.size / 2, h = p.cv.height * p.size / 2, c = Math.cos(p.turn), s = Math.sin(p.turn);
+    return [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => [p.x + x * c - y * s, p.y + x * s + y * c]);
+  };
+  function overlay() {
+    const g = big.getContext("2d"), k = big.width / CW, c = corners();
+    g.drawImage(placed(), 0, 0, big.width, big.height);
+    g.save();
+    g.scale(k, k);
+    for (const [col, dash] of [["#17171c", []], ["#ffd35a", [9, 7]]]) {
+      g.strokeStyle = col;
+      g.lineWidth = 2.5;
+      g.setLineDash(dash);
+      g.beginPath();
+      c.forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x, y));
+      g.closePath();
+      g.stroke();
+    }
+    g.setLineDash([]);
+    if (tool !== "rub") for (const [x, y] of c) {
+      g.beginPath();
+      g.arc(Math.max(9, Math.min(CW - 9, x)), Math.max(9, Math.min(CH - 9, y)), 8, 0, 7);
+      g.fillStyle = "#ffd35a";
+      g.fill();
+      g.strokeStyle = "#17171c";
+      g.lineWidth = 2;
+      g.stroke();
+    }
+    g.restore();
+    $("picsize").value = toSlide(pict.size);
+    $("picturn").value = Math.round(pict.turn * 180 / Math.PI);
+    $("piccut").textContent = pict.whole ? "Bring background back" : "Cut out background";
+    $("picrub").setAttribute("aria-pressed", tool === "rub");
+    $("pichint").textContent = tool === "rub" ? "Rub over the picture to erase parts of it." : "Drag the picture to move it. Drag a corner to size and turn it.";
+  }
+  function stamp() {
+    if (!pict) return;
+    const c = blank(), g = c.getContext("2d");
+    if (art[cur]) g.drawImage(art[cur], 0, 0);
+    g.drawImage(placed(), 0, 0);
+    pict = hold = null;
+    if (tool === "rub") tool = "brush";
+    change(() => art[cur] = c);
+  }
+  function dropPic() {
+    if (!pict) return;
+    pict = hold = null;
+    if (tool === "rub") tool = "brush";
+    draw();
+  }
+  async function addPic(f) {
+    let b;
+    try {
+      b = await createImageBitmap(f);
+    } catch {
+      return say("That picture could not be opened. Try a PNG or JPG.");
+    }
+    stamp();
+    mode = "draw";
+    tool = "brush";
+    const k = Math.min(1, 1e3 / Math.max(b.width, b.height)), cv = el("canvas", { width: Math.max(1, Math.round(b.width * k)), height: Math.max(1, Math.round(b.height * k)) }), g = cv.getContext("2d", { willReadFrequently: true });
+    g.imageSmoothingQuality = "high";
+    g.drawImage(b, 0, 0, cv.width, cv.height);
+    pict = { cv, x: CW * 0.5, y: CH * 0.56, size: Math.min(260 / cv.width, 220 / cv.height), turn: 0, flip: 1 };
+    say("");
+    draw();
+    big.scrollIntoView({ block: "nearest" });
+  }
+  function cutOut() {
+    const p = pict;
+    if (p.whole) {
+      p.cv = p.whole;
+      p.whole = null;
+      return draw();
+    }
+    const { width: w, height: h } = p.cv, cv = el("canvas", { width: w, height: h }), g = cv.getContext("2d", { willReadFrequently: true });
+    g.drawImage(p.cv, 0, 0);
+    const I = g.getImageData(0, 0, w, h), d = I.data, got = new Uint8Array(w * h), st = [], seeds = [0, w - 1, (h - 1) * w, h * w - 1].map((i) => [...d.slice(i * 4, i * 4 + 4)]).filter((c) => c[3] > 60);
+    const like = (i) => {
+      const q = i * 4;
+      return d[q + 3] < 60 || seeds.some((c) => Math.abs(d[q] - c[0]) + Math.abs(d[q + 1] - c[1]) + Math.abs(d[q + 2] - c[2]) < 75);
+    }, add = (i) => {
+      if (!got[i] && like(i)) {
+        got[i] = 1;
+        st.push(i);
+      }
+    };
+    for (let x = 0; x < w; x++) {
+      add(x);
+      add((h - 1) * w + x);
+    }
+    for (let y = 0; y < h; y++) {
+      add(y * w);
+      add(y * w + w - 1);
+    }
+    while (st.length) {
+      const i = st.pop(), x = i % w;
+      if (x) add(i - 1);
+      if (x < w - 1) add(i + 1);
+      if (i >= w) add(i - w);
+      if (i < w * (h - 1)) add(i + w);
+    }
+    let n = 0, left = 0;
+    for (let i = 0; i < got.length; i++) if (got[i]) {
+      n += d[i * 4 + 3] > 60;
+      d[i * 4 + 3] = 0;
+    } else left++;
+    if (!n || left < got.length * 0.01) return say(n ? "That would clear the whole picture. Erase parts by hand instead." : "This picture has no plain background to cut out.");
+    g.putImageData(I, 0, 0);
+    p.whole = p.cv;
+    p.cv = cv;
+    say("");
+    draw();
+  }
+  var inPic = ([x, y]) => {
+    const p = pict, X = x - p.x, Y = y - p.y, c = Math.cos(p.turn), s = Math.sin(p.turn);
+    return [(X * c + Y * s) / (p.size * p.flip) + p.cv.width / 2, (Y * c - X * s) / p.size + p.cv.height / 2];
+  };
+  function rubPic(a, b) {
+    const g = pict.cv.getContext("2d");
+    g.save();
+    g.globalCompositeOperation = "destination-out";
+    g.lineCap = "round";
+    g.lineWidth = $("size").value / pict.size;
+    g.beginPath();
+    g.moveTo(...inPic(a));
+    g.lineTo(...inPic(b));
+    g.stroke();
+    g.restore();
+    draw();
+  }
+  function grabPic(e) {
+    e.preventDefault();
+    say("");
+    const p = spot(e), q = pict, r = big.getBoundingClientRect(), near = Math.max(16, 26 * CW / r.width);
+    try {
+      big.setPointerCapture(e.pointerId);
+    } catch {
+    }
+    if (tool === "rub") {
+      hold = { id: e.pointerId, do: "rub", at: p };
+      return rubPic(p, [p[0] + 0.1, p[1]]);
+    }
+    const c = corners().some(([x, y]) => Math.hypot(Math.max(9, Math.min(CW - 9, x)) - p[0], Math.max(9, Math.min(CH - 9, y)) - p[1]) < near);
+    hold = c ? { id: e.pointerId, do: "size", far: Math.max(4, Math.hypot(p[0] - q.x, p[1] - q.y)) / q.size, a: Math.atan2(p[1] - q.y, p[0] - q.x) - q.turn } : { id: e.pointerId, do: "move", dx: q.x - p[0], dy: q.y - p[1] };
+  }
+  var turnTo = (a) => {
+    a = Math.atan2(Math.sin(a), Math.cos(a));
+    const q = Math.round(a / (Math.PI / 2)) * Math.PI / 2;
+    pict.turn = Math.abs(a - q) < 0.08 ? q : a;
+  };
+  function dragPic(p) {
+    const q = pict, h = hold;
+    if (h.do === "rub") {
+      rubPic(h.at, p);
+      h.at = p;
+      return;
+    }
+    if (h.do === "move") {
+      q.x = Math.max(0, Math.min(CW, p[0] + h.dx));
+      q.y = Math.max(0, Math.min(CH, p[1] + h.dy));
+    } else {
+      q.size = Math.max(least(), Math.min(most(), Math.hypot(p[0] - q.x, p[1] - q.y) / h.far));
+      turnTo(Math.atan2(p[1] - q.y, p[0] - q.x) - h.a);
+    }
+    draw();
+  }
+  function picTools() {
+    big.addEventListener("pointermove", (e) => {
+      if (pict && hold?.id === e.pointerId) dragPic(spot(e));
+    });
+    for (const t of ["pointerup", "pointercancel"]) big.addEventListener(t, (e) => {
+      if (hold?.id === e.pointerId) hold = null;
+    });
+    $("addpic").onclick = () => $("picfile").click();
+    $("picfile").onchange = (e) => {
+      const f = e.target.files[0];
+      e.target.value = "";
+      if (f) addPic(f);
+    };
+    $("picsize").oninput = (e) => {
+      pict.size = fromSlide(+e.target.value);
+      draw();
+    };
+    $("picturn").oninput = (e) => {
+      pict.turn = e.target.value * Math.PI / 180;
+      draw();
+    };
+    $("inside").addEventListener("change", draw);
+    $("picput").onclick = stamp;
+    $("picoff").onclick = dropPic;
+    $("piccut").onclick = cutOut;
+    $("picflip").onclick = () => {
+      pict.flip *= -1;
+      draw();
+    };
+    $("picrub").onclick = () => {
+      tool = tool === "rub" ? "brush" : "rub";
+      draw();
+    };
+    addEventListener("paste", (e) => {
+      const f = [...e.clipboardData.files].find((f2) => /^image\//.test(f2.type));
+      if (f) {
+        e.preventDefault();
+        addPic(f);
+      }
+    });
+    addEventListener("dragover", (e) => {
+      if ([...e.dataTransfer.types].includes("Files")) {
+        e.preventDefault();
+        big.classList.add("over");
+      }
+    });
+    addEventListener("dragleave", (e) => {
+      if (!e.relatedTarget) big.classList.remove("over");
+    });
+    addEventListener("drop", (e) => {
+      big.classList.remove("over");
+      const f = [...e.dataTransfer.files].find((f2) => /^image\//.test(f2.type));
+      if (e.dataTransfer.files.length) e.preventDefault();
+      if (f) addPic(f);
+    });
+    addEventListener("keydown", (e) => {
+      if (!pict || /^(INPUT|SELECT|BUTTON)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey) return;
+      const d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+      if (d) {
+        pict.x += d[0];
+        pict.y += d[1];
+        draw();
+      } else if (e.key === "Enter") stamp();
+      else if (e.key === "Escape" || e.key === "Delete" || e.key === "Backspace") dropPic();
+      else return;
+      e.preventDefault();
+    });
+  }
   async function file() {
+    stamp();
     const c = el("canvas", { width: import_sets2.default.SHEET[0], height: import_sets2.default.SHEET[1] }), g = c.getContext("2d");
     art.forEach((a, k) => a && g.drawImage(a, k % 4 * CW, (k >> 2) * CH));
-    const b = await new Promise((r) => c.toBlob(r, "image/png"));
+    let b = await new Promise((r) => c.toBlob(r, "image/png"));
+    for (const keep2 of [248, 240, 224]) {
+      if (b.size < 47e5) break;
+      const I = g.getImageData(0, 0, c.width, c.height), d = I.data;
+      for (let i = 0; i < d.length; i++) d[i] = i % 4 === 3 ? d[i] > 127 ? 255 : 0 : d[i] & keep2;
+      g.putImageData(I, 0, 0);
+      b = await new Promise((r) => c.toBlob(r, "image/png"));
+    }
     return new Blob([import_sets2.default.tuck(new Uint8Array(await b.arrayBuffer()), import_sets2.default.pack({ ...set, flat }))], { type: "image/png" });
   }
   async function read(blob) {
@@ -2075,16 +2344,17 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
     $("from").onchange = (e) => {
       const r = e.target.value === "bare" ? { king: "#2b2f3a", fits: import_sets2.default.ROLES.map(bare) } : import_sets2.default.READY.find((r2) => r2.id === e.target.value);
       e.target.value = "";
-      if (r) change(() => {
+      if (r) dropPic(), change(() => {
         set = { name: set.name, king: r.king, fits: copyOf(r.fits) };
         art = Array(8).fill(null);
       });
     };
     import_sets2.default.ROLES.forEach((r, i) => $("line").append(el("button", { onclick: () => {
+      stamp();
       cur = i;
       lastKey = "";
       draw();
-    } }, el("canvas", { width: 320, height: 228 }), el("span", { textContent: r }))));
+    } }, el("canvas", { width: 320, height: 198 }), el("span", { textContent: r }))));
     ROWS.forEach(([t, k, names2]) => $("parts").append(el("h3", { textContent: t }), el("div", { className: "chips" }, ...names2.map((n, i) => el("button", { textContent: n, onclick: () => change(() => set.fits[cur][k] = i) })))));
     import_sets2.default.PARTS.forEach((p, i) => {
       const inp = el("input", { type: "color", id: "c" + i });
@@ -2097,6 +2367,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
     $("king").onchange = () => lastKey = "";
     $("name").oninput = (e) => change(() => set.name = e.target.value, "name");
     $("undo").onclick = () => {
+      if (pict) return dropPic();
       const p = past.pop();
       if (p) ({ set, art } = p);
       lastKey = "";
@@ -2115,10 +2386,12 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       draw();
     };
     $("tparts").onclick = () => {
+      stamp();
       mode = "parts";
       draw();
     };
     document.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
+      if (pict && b.dataset.t !== "rub") stamp();
       tool = b.dataset.t;
       draw();
     });
@@ -2166,14 +2439,19 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
     };
     $("hex").onblur = () => $("hex").value = ink;
     $("copyall").onclick = () => {
+      stamp();
       change(() => {
         set.fits = set.fits.map(() => copyOf(set.fits[cur]));
         art = art.map(() => art[cur]);
       });
       say("");
     };
+    picTools();
     $("bare").onclick = () => change(() => set.fits[cur] = { ...bare(), c: set.fits[cur].c });
-    $("wipe").onclick = () => change(() => art[cur] = null);
+    $("wipe").onclick = () => {
+      dropPic();
+      change(() => art[cur] = null);
+    };
     $("rand").onclick = () => change(() => {
       const r = (n) => Math.floor(Math.random() * n), h = r(360), tone = (a, s, l) => {
         const f = (n) => {
@@ -2222,7 +2500,7 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       if (s.art) t.art = closet.split(await createImageBitmap(await (await fetch("/api/art?" + s.id)).blob()));
       return closet.sheet(t);
     })());
-    const c = await pics.get(s.id), k = el("canvas", { width: 1920, height: 744 });
+    const c = await pics.get(s.id), k = el("canvas", { width: 1920, height: 660 });
     k.getContext("2d").drawImage(c, 0, 0);
     return k;
   }
@@ -2291,8 +2569,8 @@ button,input,select{font:inherit;color:inherit}button,select,.name{min-height:44
       if (import_sets2.default.unpack(import_sets2.default.pack({ ...o.set, name: "x" }))) {
         art = await Promise.all(o.art.map(async (a) => {
           if (!a) return null;
-          const c = blank(), p = await pic(a), o2 = p.width === 600 ? 100 : 0;
-          c.getContext("2d").drawImage(p, o2, o2);
+          const c = blank(), p = await pic(a), [x, y] = { 600: [160, 100], 800: [60, 0] }[p.width] || [0, 0];
+          c.getContext("2d").drawImage(p, x, y);
           return c;
         }));
         set = o.set;
