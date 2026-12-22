@@ -94,7 +94,7 @@
       const b = make('button', { type: 'button', className: 'rt-btn', textContent: 'Put it on' }); b.setAttribute('aria-label', `Put on ${s.name}`);
       b.onclick = () => press(b, async () => `The rats are changing into ${(await call('wear', { id: s.id })).name}.`);
       const img = make('img', { alt: '', loading: 'lazy', src: await picture(s.id) }); img.onerror = () => img.remove();
-      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('span', {}, make('strong', { textContent: s.name }), ...(s.by ? [make('small', { textContent: `Made by ${s.by}` })] : [])), b)); li.dataset.id = s.id; return li;
+      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('span', {}, make('strong', { textContent: s.name }), ...(s.mix ? [make('small', { textContent: 'Every rat from a different set' })] : s.one ? [make('small', { textContent: `One rat${s.by ? ` by ${s.by}` : ''}, worn by all of them` })] : s.by ? [make('small', { textContent: `Made by ${s.by}` })] : [])), b)); li.dataset.id = s.id; return li;
     })));
     marks();
   }
