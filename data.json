@@ -2399,6 +2399,28 @@
         "itemId": "Flying Sleigh",
         "wheel": "Items/Useable",
         "model": "media/models/item-flying-sleigh.glb"
+      },
+      {
+        "id": "ice-water-juse",
+        "name": "Ice Water Juse",
+        "description": "",
+        "subcategory": "Juse",
+        "auto": true,
+        "itemId": "ice water juse",
+        "wheel": "Consumables/Juse",
+        "model": "media/models/item-ice-water-juse.glb",
+        "autoEffect": "Drink it by holding it to your mouth. Brain freeze! Every floor turns into an ice rink, and your breath frosts up. Lasts about 20 seconds."
+      },
+      {
+        "id": "gingerbread-man",
+        "name": "Gingerbread Man",
+        "description": "",
+        "subcategory": "Useable",
+        "auto": true,
+        "itemId": "Gingerbread Man",
+        "wheel": "Items/Useable",
+        "model": "media/models/item-gingerbread-man.glb",
+        "autoEffect": "A gingerbread man. Hold him to your mouth to bite him - an arm, a leg, his head, whatever's at your mouth. Set him down and he jumps up and RUNS - catch him if you can! With a leg bitten off he hops; with none he crawls."
       }
     ],
     "cosmetics": [
@@ -3246,7 +3268,7 @@
         "itemId": "Golden Toilet Seat",
         "wheel": "Cosmetics/Back",
         "model": "media/models/item-golden-toilet-seat.glb",
-        "autoEffect": "A cosmetic you wear on your back. Pull it from your wheel, hold it against yourself and let go to put it on."
+        "autoEffect": "A cosmetic you wear round your neck. Pull it from your wheel, hold it against yourself and let go to put it on."
       },
       {
         "id": "pitchfork",
@@ -4127,6 +4149,50 @@
         "wheel": "Cosmetics/Head",
         "model": "media/models/item-joe-hair.glb",
         "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "xmas-scarf",
+        "name": "Xmas Scarf",
+        "description": "",
+        "subcategory": "Neck",
+        "auto": true,
+        "itemId": "Xmas Scarf",
+        "wheel": "Cosmetics/Neck",
+        "model": "media/models/item-xmas-scarf.glb",
+        "autoEffect": "A cosmetic you wear round your neck. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "ornaments",
+        "name": "Ornaments",
+        "description": "",
+        "subcategory": "Leaves",
+        "auto": true,
+        "itemId": "Ornaments",
+        "wheel": "Cosmetics/Leaves",
+        "model": "media/models/item-ornaments.glb",
+        "autoEffect": "A cosmetic you wear instead of your leaves. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "snowstache",
+        "name": "Snowstache",
+        "description": "",
+        "subcategory": "Nose",
+        "auto": true,
+        "itemId": "Snowstache",
+        "wheel": "Cosmetics/Nose",
+        "model": "media/models/item-snowstache.glb",
+        "autoEffect": "A cosmetic you wear on your nose. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "space-gloves",
+        "name": "Space Gloves",
+        "description": "",
+        "subcategory": "Gloves",
+        "auto": true,
+        "itemId": "Space Gloves",
+        "wheel": "Cosmetics/Gloves",
+        "model": "media/models/item-space-gloves.glb",
+        "autoEffect": "A cosmetic you wear on your hands. Pull it from your wheel, hold it against yourself and let go to put it on."
       }
     ],
     "maps": [
@@ -4378,6 +4444,10 @@
         },
         {
           "name": "Scuba",
+          "subs": []
+        },
+        {
+          "name": "Gloves",
           "subs": []
         }
       ],
@@ -5848,5 +5918,5 @@
   "petsConfig": {
     "mutationsPublic": true
   },
-  "modelsVersion": "20261208043749"
+  "modelsVersion": "20261216060826"
 }
