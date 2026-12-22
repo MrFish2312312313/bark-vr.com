@@ -102,7 +102,7 @@
     const o = state && state.outfits; if (!o) return;
     for (const li of $('rtSets').children) {
       const on = o.on && li.dataset.id === o.id, all = li.querySelectorAll('button');
-      li.classList.toggle('is-on', on); for (const b of all) { b.hidden = !o.on || !o.open; if (all.length === 1) { b.textContent = on ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on); } }
+      li.classList.toggle('is-on', on); for (const b of all) { b.hidden = !o.on || !o.open || (all.length > 1 && b === all[0] && !(o.v >= 2)); if (all.length === 1) { b.textContent = on ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on); } }
     }
   }
 
