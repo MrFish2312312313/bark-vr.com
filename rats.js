@@ -71,14 +71,16 @@
     if (sound && !(state && state.mp3)) return toast('The choir is not taking MP3s right now. Send a MIDI file instead.');
     if (f.size > most * 1e6) return toast(`That file is too big. The limit is ${most} MB.`);
     sending = true; learning('Sending your song...');
-    await press(e.target, async () => { try { const r = await call(sound ? 'mp3' : 'midi', f); return r.learning ? 'Got it. The rats are learning your song.' : placed(r); } finally { sending = false; learning(''); } });
+    await press(e.target, async () => { try { const r = await call(sound ? 'mp3' : 'midi', f); return r.learning ? 'Got it. Your song is saved, and the rats will learn it.' : placed(r); } finally { sending = false; learning(''); } });
   };
   function learning(text) { $('rtLearn').textContent = text; $('rtLearn').hidden = !text; }
   function lessons(s) {   // how an MP3 this visitor sent is doing
     $('rtSend').textContent = s.mp3 ? 'Send a MIDI or MP3' : 'Send a MIDI file'; $('rtFile').accept = s.mp3 ? '.mid,.midi,.mp3,.wav,.m4a,.ogg,.flac' : '.mid,.midi';
     const l = s.learning; if (sending) return;
-    learning(l && l.percent >= 0 ? `The rats are learning your song: ${l.percent}%. It goes in line by itself.` : '');
-    if (l && !(l.percent >= 0) && l.at !== told) { told = l.at; toast(l.error || placed(l)); }
+    const all = s.lessons, card = 'The graphics card is busy, so learning waits a bit.';
+    learning(l && l.percent >= 0 ? (l.stuck ? `Your song is saved. ${card}` : l.ahead ? `Your song is saved. ${l.ahead === 1 ? 'One song is' : `${l.ahead} songs are`} ahead of it, then the rats learn it.` : `The rats are learning your song: ${l.percent}%. It goes in line by itself.`)
+      : all ? (all.stuck ? card : `The rats are learning a new song by ear: ${all.percent}%.${all.more ? ` ${all.more} more ${all.more === 1 ? 'waits' : 'wait'} after it.` : ''}`) : '');
+    if (l && l.at && l.at !== told) { told = l.at; toast(l.error || placed(l)); }
   }
   $('rtSkip').onclick = (e) => press(e.currentTarget, async () => { const r = await call('skip', {}); return r.done ? `Skipped "${r.name}".` : `${r.left} more ${r.left === 1 ? 'vote' : 'votes'} to skip "${r.name}".`; });
   $('rtCancel').onclick = (e) => press(e.currentTarget, async () => `Took "${(await call('cancel', {})).name}" out of the line.`);
