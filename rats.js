@@ -71,7 +71,7 @@
     if (sound && !(state && state.mp3)) return toast('The choir is not taking MP3s right now. Send a MIDI file instead.');
     if (f.size > most * 1e6) return toast(`That file is too big. The limit is ${most} MB.`);
     sending = true; learning('Sending your song...');
-    await press(e.target, async () => { try { const r = await call(sound ? 'mp3' : 'midi', f); return r.learning ? 'Got it. Your song is saved, and the rats will learn it.' : placed(r); } finally { sending = false; learning(''); } });
+    await press(e.target, async () => { try { const r = await call(sound ? 'mp3' : 'midi', f, { name: f.name.slice(0, 200) }); return r.learning ? 'Got it. Your song is saved, and the rats will learn it.' : placed(r); } finally { sending = false; learning(''); } });
   };
   function learning(text) { $('rtLearn').textContent = text; $('rtLearn').hidden = !text; }
   function lessons(s) {   // how an MP3 this visitor sent is doing
