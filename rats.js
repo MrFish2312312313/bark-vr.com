@@ -91,18 +91,18 @@
     if (Date.now() - setsAt < 60000) return;
     const { sets: list } = await call('sets'); setsAt = Date.now(); const key = JSON.stringify(list); if (key === setsKey) return; setsKey = key;
     $('rtSets').replaceChildren(...await Promise.all(list.map(async (s) => {
-      const b = make('button', { type: 'button', className: 'rt-btn', textContent: 'Put it on' }); b.setAttribute('aria-label', `Put on ${s.name}`);
-      b.onclick = () => press(b, async () => `The rats are changing into ${(await call('wear', { id: s.id })).name}.`);
+      const put = (text, one) => { const b = make('button', { type: 'button', className: 'rt-btn', textContent: text }); b.setAttribute('aria-label', `${text}: ${s.name}`); b.onclick = () => press(b, async () => `${one ? 'One rat is' : 'The rats are'} changing into ${(await call('wear', { id: s.id, ...(one ? { one: true } : {}) })).name}.`); return b; };
+      const b = s.one ? make('div', { className: 'rt-two' }, put('Change 1 rat', true), put('Change all rats')) : put('Put it on');
       const img = make('img', { alt: '', loading: 'lazy', src: await picture(s.id) }); img.onerror = () => img.remove();
-      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('span', {}, make('strong', { textContent: s.name }), ...(s.mix ? [make('small', { textContent: 'Every rat from a different set' })] : s.one ? [make('small', { textContent: `One rat${s.by ? ` by ${s.by}` : ''}, worn by all of them` })] : s.by ? [make('small', { textContent: `Made by ${s.by}` })] : [])), b)); li.dataset.id = s.id; return li;
+      const li = make('li', {}, make('div', { className: 'rt-pic' }, img), make('div', {}, make('span', {}, make('strong', { textContent: s.name }), ...(s.mix ? [make('small', { textContent: 'Every rat from a different set' })] : s.one ? [make('small', { textContent: `One rat${s.by ? ` by ${s.by}` : ''}, for one rat or all of them` })] : s.by ? [make('small', { textContent: `Made by ${s.by}` })] : [])), b)); li.dataset.id = s.id; return li;
     })));
     marks();
   }
   function marks() {
     const o = state && state.outfits; if (!o) return;
     for (const li of $('rtSets').children) {
-      const on = o.on && li.dataset.id === o.id, b = li.querySelector('button');
-      li.classList.toggle('is-on', on); b.hidden = !o.on || !o.open; b.textContent = on ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on);
+      const on = o.on && li.dataset.id === o.id, all = li.querySelectorAll('button');
+      li.classList.toggle('is-on', on); for (const b of all) { b.hidden = !o.on || !o.open; if (all.length === 1) { b.textContent = on ? 'Wearing' : 'Put it on'; b.setAttribute('aria-pressed', on); } }
     }
   }
 

@@ -81,6 +81,8 @@
     .rt-sets strong { display:block; color:var(--cr-strong, #e6edf3); }
     .rt-sets small { color:var(--cr-meta, #9fb0c0); font-size:.85rem; }
     .rt-sets .rt-btn { flex:none; }
+    .rt-sets .rt-two { display:flex; flex-direction:column; gap:.4rem; flex:none; padding:0; }
+    .rt-two .rt-btn { width:100%; }
     .rt-toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); z-index:300; max-width:min(92vw,34rem); padding:.8rem 1.2rem; border-radius:10px; font-weight:600;
                 background:var(--cr-strong, #e6edf3); color:#0a1410; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
     .rt-toast.is-up { opacity:1; transform:translate(-50%,0); }
@@ -199,6 +201,6 @@
   <script src="main.js?v=13"></script>
   <script src="editor.js?v=37"></script>
   <script src="rats-api.js?v=3"></script>
-  <script src="rats.js?v=7"></script>
+  <script src="rats.js?v=8"></script>
 </body>
 </html>
