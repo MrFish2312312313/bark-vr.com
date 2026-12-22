@@ -64,6 +64,7 @@
     .rt-search input::placeholder { color:var(--cr-meta, #9fb0c0); opacity:1; }
     .rt-file { position:relative; overflow:hidden; }
     .rt-file input { position:absolute; inset:0; opacity:0; cursor:pointer; font-size:0; }
+    .rt-learn { margin:.2rem 0 .8rem; font-weight:600; color:var(--cr-strong, #e6edf3); }
     .rt-hits { list-style:none; margin:.4rem 0 1rem; padding:0; border-top:1px solid var(--cr-line, #202a36); }
     .rt-hits li { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid var(--cr-line, #202a36); }
     .rt-hits span { min-width:0; overflow-wrap:anywhere; }
@@ -151,8 +152,9 @@
       <form class="rt-row rt-search" id="rtForm">
         <input id="rtQ" type="search" maxlength="80" placeholder="Search for a song" aria-label="Search for a song" autocomplete="off" />
         <button class="rt-btn rt-main-btn" type="submit">Search</button>
-        <label class="rt-btn rt-file">Send a MIDI file<input type="file" id="rtMidi" accept=".mid,.midi,audio/midi" /></label>
+        <label class="rt-btn rt-file"><span id="rtSend">Send a MIDI file</span><input type="file" id="rtFile" accept=".mid,.midi" aria-label="Send your own song" /></label>
       </form>
+      <p class="rt-learn" id="rtLearn" role="status" hidden></p>
       <p class="rt-hint" id="rtFound">Rat World songs</p>
       <ul class="rt-hits" id="rtHits"></ul>
       <button class="rt-btn" id="rtMore" type="button" hidden>Show more</button>
@@ -194,6 +196,6 @@
   <script src="main.js?v=13"></script>
   <script src="editor.js?v=37"></script>
   <script src="rats-api.js?v=1"></script>
-  <script src="rats.js?v=1"></script>
+  <script src="rats.js?v=2"></script>
 </body>
 </html>

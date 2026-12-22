@@ -26,7 +26,7 @@
     $('rtEmpty').hidden = !!s.waiting.length; $('rtSkip').disabled = !s.now; $('rtCancel').hidden = !s.mine;
     const o = s.outfits;
     $('rtWear').textContent = !o.on ? 'Outfits are turned off right now.' : o.shuffle ? `Wearing ${o.name}. They change every song.` : `Wearing ${o.name}.`;
-    marks();
+    marks(); lessons(s);
   }
   function closed(e) {
     $('rtClosed').textContent = e.message; $('rtClosed').hidden = false;
@@ -62,13 +62,24 @@
   }
   $('rtForm').onsubmit = (e) => { e.preventDefault(); find($('rtQ').value.trim(), 0); };
   $('rtMore').onclick = () => find(search.q, search.page + 1);
-  $('rtMidi').onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    if (!/\.midi?$/i.test(f.name)) toast('I need a MIDI file. Its name ends in .mid.');
-    else if (f.size > 2e6) toast('That file is too big. The limit is 2 MB.');
-    else press(e.target, async () => placed(await call('midi', f)));
-    e.target.value = '';
+  const AUDIO = /\.(mp3|wav|m4a|ogg|flac)$/i;
+  let sending = false, told = 0;
+  $('rtFile').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const sound = AUDIO.test(f.name), most = sound ? 25 : 2;
+    if (!sound && !/\.midi?$/i.test(f.name)) return toast(state && state.mp3 ? 'Send a MIDI or MP3 file.' : 'Send a MIDI file. Its name ends in .mid.');
+    if (sound && !(state && state.mp3)) return toast('The choir is not taking MP3s right now. Send a MIDI file instead.');
+    if (f.size > most * 1e6) return toast(`That file is too big. The limit is ${most} MB.`);
+    sending = true; learning('Sending your song...');
+    await press(e.target, async () => { try { const r = await call(sound ? 'mp3' : 'midi', f); return r.learning ? 'Got it. The rats are learning your song.' : placed(r); } finally { sending = false; learning(''); } });
   };
+  function learning(text) { $('rtLearn').textContent = text; $('rtLearn').hidden = !text; }
+  function lessons(s) {   // how an MP3 this visitor sent is doing
+    $('rtSend').textContent = s.mp3 ? 'Send a MIDI or MP3' : 'Send a MIDI file'; $('rtFile').accept = s.mp3 ? '.mid,.midi,.mp3,.wav,.m4a,.ogg,.flac' : '.mid,.midi';
+    const l = s.learning; if (sending) return;
+    learning(l && l.percent >= 0 ? `The rats are learning your song: ${l.percent}%. It goes in line by itself.` : '');
+    if (l && !(l.percent >= 0) && l.at !== told) { told = l.at; toast(l.error || placed(l)); }
+  }
   $('rtSkip').onclick = (e) => press(e.currentTarget, async () => { const r = await call('skip', {}); return r.done ? `Skipped "${r.name}".` : `${r.left} more ${r.left === 1 ? 'vote' : 'votes'} to skip "${r.name}".`; });
   $('rtCancel').onclick = (e) => press(e.currentTarget, async () => `Took "${(await call('cancel', {})).name}" out of the line.`);
 
