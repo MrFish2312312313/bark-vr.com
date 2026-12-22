@@ -56,6 +56,7 @@
       });
       if (page) $('rtHits').append(...rows); else $('rtHits').replaceChildren(...rows);
       if (q) $('rtFound').textContent = r.total ? `${r.total.toLocaleString('en-US')} ${r.total === 1 ? 'song' : 'songs'} found` : 'Nothing found. Try fewer words.';
+      else if (r.hits.some((h) => h.id.startsWith('up'))) $('rtFound').textContent = 'Rat World songs, and songs people sent in';
       $('rtMore').hidden = page + 1 >= r.pages;
     } catch (e) { if (mine === turn) { $('rtFound').textContent = e.message; if (!q) firstSongs = false; } }
     $('rtMore').disabled = false;
