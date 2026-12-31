@@ -2421,6 +2421,17 @@
         "wheel": "Items/Useable",
         "model": "media/models/item-gingerbread-man.glb",
         "autoEffect": "A gingerbread man. Hold him to your mouth to bite him - an arm, a leg, his head, whatever's at your mouth. Set him down and he jumps up and RUNS - catch him if you can! With a leg bitten off he hops; with none he crawls."
+      },
+      {
+        "id": "sparkling-eepple-juse",
+        "name": "Sparkling Eepple Juse",
+        "description": "",
+        "subcategory": "Juse",
+        "auto": true,
+        "itemId": "sparkling eepple juse",
+        "wheel": "Consumables/Juse",
+        "model": "media/models/item-sparkling-eepple-juse.glb",
+        "autoEffect": "Drink it by holding it to your mouth."
       }
     ],
     "cosmetics": [
@@ -4193,6 +4204,39 @@
         "wheel": "Cosmetics/Gloves",
         "model": "media/models/item-space-gloves.glb",
         "autoEffect": "A cosmetic you wear on your hands. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "2027-glasses",
+        "name": "2027 Glasses",
+        "description": "",
+        "subcategory": "Face",
+        "auto": true,
+        "itemId": "2027 Glasses",
+        "wheel": "Cosmetics/Face",
+        "model": "media/models/item-2027-glasses.glb",
+        "autoEffect": "A cosmetic you wear on your face. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "party-hat",
+        "name": "Party Hat",
+        "description": "",
+        "subcategory": "Head",
+        "auto": true,
+        "itemId": "Party Hat",
+        "wheel": "Cosmetics/Head",
+        "model": "media/models/item-party-hat.glb",
+        "autoEffect": "A cosmetic you wear on your head. Pull it from your wheel, hold it against yourself and let go to put it on."
+      },
+      {
+        "id": "wiggler",
+        "name": "Wiggler",
+        "description": "",
+        "subcategory": "Nose",
+        "auto": true,
+        "itemId": "Wiggler",
+        "wheel": "Cosmetics/Nose",
+        "model": "media/models/item-wiggler.glb",
+        "autoEffect": "A cosmetic you wear on your nose. Pull it from your wheel, hold it against yourself and let go to put it on."
       }
     ],
     "maps": [
@@ -6013,7 +6057,7 @@
       "name": "Dustin",
       "description": "",
       "hidden": false,
-      "image": "",
+      "image": "media/pet-Icon_Dustin.png",
       "model": "media/models/pet-dustin.glb",
       "modelScale": 1.0,
       "sounds": [
@@ -6032,7 +6076,7 @@
       "name": "Little Kei",
       "description": "",
       "hidden": false,
-      "image": "",
+      "image": "media/pet-Icon_Little_Kei.png",
       "model": "media/models/pet-littlekei.glb",
       "modelScale": 1.0,
       "sounds": [
@@ -6051,14 +6095,50 @@
       "name": "Turkey",
       "description": "",
       "hidden": false,
-      "image": "",
-      "model": "",
+      "image": "media/pet-Icon_Turkey.png",
+      "model": "media/models/pet-turkey.glb",
       "modelScale": 1.0,
-      "sounds": [],
+      "sounds": [
+        "media/pet-Turkey_Yelp_1.wav",
+        "media/pet-Turkey_Yelp_2.wav",
+        "media/pet-Turkey_Putt.wav",
+        "media/pet-Turkey_Purr.wav"
+      ],
       "normalColors": [],
       "naturalColors": [],
       "colorSlots": [],
       "prefabResource": "Items/Turkey"
+    },
+    {
+      "id": "clawd",
+      "name": "Clawd",
+      "description": "",
+      "hidden": false,
+      "image": "media/pet-Icon_Clawd.png",
+      "model": "media/models/pet-clawd.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Clawd_Boop.wav",
+        "media/pet-Clawd_Bleep.wav",
+        "media/pet-Clawd_Chirp.wav",
+        "media/pet-Clawd_Hm.wav"
+      ],
+      "normalColors": [
+        "#D77757"
+      ],
+      "naturalColors": "random",
+      "colorSlots": [
+        {
+          "name": "Body",
+          "material": "Body_0",
+          "mode": "Random",
+          "normal": "#D77757",
+          "palette": [
+            "#D77757"
+          ]
+        }
+      ],
+      "prefabResource": "Items/Clawd"
     }
   ],
   "mutations": [
@@ -6121,5 +6201,5 @@
   "petsConfig": {
     "mutationsPublic": true
   },
-  "modelsVersion": "20261231043433"
+  "modelsVersion": "20261231061429"
 }
