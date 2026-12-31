@@ -5778,7 +5778,7 @@
       "name": "Fat Chimkin",
       "description": "",
       "hidden": false,
-      "image": "",
+      "image": "media/pet-Icon_Fat_Chimkin.png",
       "model": "media/models/pet-fat-chimkin.glb",
       "modelScale": 1,
       "sounds": [
@@ -5856,6 +5856,209 @@
         }
       ],
       "prefabResource": "Items/Fat Chimkin"
+    },
+    {
+      "id": "dustin",
+      "name": "Dustin",
+      "description": "",
+      "hidden": false,
+      "image": "media/pet-Icon_Dustin.png",
+      "model": "media/models/pet-dustin.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Dustin_Snort_1.wav",
+        "media/pet-Dustin_Snort_2.wav",
+        "media/pet-Dustin_Grunt_1.wav",
+        "media/pet-Dustin_Grunt_2.wav"
+      ],
+      "normalColors": [],
+      "naturalColors": [],
+      "colorSlots": [],
+      "prefabResource": "Dustin"
+    },
+    {
+      "id": "littlekei",
+      "name": "Little Kei",
+      "description": "",
+      "hidden": false,
+      "image": "media/pet-Icon_Little_Kei.png",
+      "model": "media/models/pet-littlekei.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Little_Kei_Click_1.wav",
+        "media/pet-Little_Kei_Click_2.wav",
+        "media/pet-Little_Kei_Chitter_1.wav",
+        "media/pet-Little_Kei_Chitter_2.wav"
+      ],
+      "normalColors": [],
+      "naturalColors": [],
+      "colorSlots": [],
+      "prefabResource": "Little Kei"
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "description": "",
+      "hidden": false,
+      "image": "media/pet-Icon_Turkey.png",
+      "model": "media/models/pet-turkey.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Turkey_Yelp_1.wav",
+        "media/pet-Turkey_Yelp_2.wav",
+        "media/pet-Turkey_Putt.wav",
+        "media/pet-Turkey_Purr.wav"
+      ],
+      "normalColors": [
+        "#9E6B42",
+        "#85B2FF",
+        "#D11F1C",
+        "#C7A385"
+      ],
+      "naturalColors": [
+        "#9E6B42",
+        "#734C33",
+        "#B26B38",
+        "#737885",
+        "#383638",
+        "#F2EDE0",
+        "#D9AD73",
+        "#8C5C4C",
+        "#85B2FF",
+        "#D9E6FA",
+        "#F2A8B2",
+        "#D64542",
+        "#D11F1C",
+        "#9E121A",
+        "#E65C66",
+        "#94336B",
+        "#C7A385",
+        "#DB998C",
+        "#B29999",
+        "#6B5C54"
+      ],
+      "colorSlots": [
+        {
+          "name": "Feathers",
+          "material": "Feathers_0",
+          "mode": "Palette",
+          "normal": "#9E6B42",
+          "palette": [
+            "#9E6B42",
+            "#734C33",
+            "#B26B38",
+            "#737885",
+            "#383638",
+            "#F2EDE0",
+            "#D9AD73",
+            "#8C5C4C"
+          ]
+        },
+        {
+          "name": "Tail",
+          "material": "Tail_1",
+          "mode": "Palette",
+          "normal": "#9E6B42",
+          "palette": [
+            "#9E6B42",
+            "#734C33",
+            "#B26B38",
+            "#737885",
+            "#383638",
+            "#F2EDE0",
+            "#D9AD73"
+          ]
+        },
+        {
+          "name": "Head",
+          "material": "Head_2",
+          "mode": "Palette",
+          "normal": "#85B2FF",
+          "palette": [
+            "#85B2FF",
+            "#D9E6FA",
+            "#F2A8B2",
+            "#D64542"
+          ]
+        },
+        {
+          "name": "Wattle",
+          "material": "Wattle_3",
+          "mode": "Palette",
+          "normal": "#D11F1C",
+          "palette": [
+            "#D11F1C",
+            "#9E121A",
+            "#E65C66",
+            "#94336B"
+          ]
+        },
+        {
+          "name": "Beak & Legs",
+          "material": "BeakLegs_4",
+          "mode": "Palette",
+          "normal": "#C7A385",
+          "palette": [
+            "#C7A385",
+            "#DB998C",
+            "#B29999",
+            "#6B5C54"
+          ]
+        }
+      ],
+      "prefabResource": "Turkey"
+    },
+    {
+      "id": "dustin",
+      "name": "Dustin",
+      "description": "",
+      "hidden": false,
+      "image": "",
+      "model": "media/models/pet-dustin.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Dustin_Snort_1.wav",
+        "media/pet-Dustin_Snort_2.wav",
+        "media/pet-Dustin_Grunt_1.wav",
+        "media/pet-Dustin_Grunt_2.wav"
+      ],
+      "normalColors": [],
+      "naturalColors": [],
+      "colorSlots": [],
+      "prefabResource": "Items/Dustin"
+    },
+    {
+      "id": "littlekei",
+      "name": "Little Kei",
+      "description": "",
+      "hidden": false,
+      "image": "",
+      "model": "media/models/pet-littlekei.glb",
+      "modelScale": 1.0,
+      "sounds": [
+        "media/pet-Little_Kei_Click_1.wav",
+        "media/pet-Little_Kei_Click_2.wav",
+        "media/pet-Little_Kei_Chitter_1.wav",
+        "media/pet-Little_Kei_Chitter_2.wav"
+      ],
+      "normalColors": [],
+      "naturalColors": [],
+      "colorSlots": [],
+      "prefabResource": "Items/Little Kei"
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "description": "",
+      "hidden": false,
+      "image": "",
+      "model": "",
+      "modelScale": 1.0,
+      "sounds": [],
+      "normalColors": [],
+      "naturalColors": [],
+      "colorSlots": [],
+      "prefabResource": "Items/Turkey"
     }
   ],
   "mutations": [
@@ -5918,5 +6121,5 @@
   "petsConfig": {
     "mutationsPublic": true
   },
-  "modelsVersion": "20261222193609"
+  "modelsVersion": "20261231043433"
 }
