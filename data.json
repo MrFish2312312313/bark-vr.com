@@ -355,6 +355,7 @@
     },
     "Rotten": {
       "image": "media/1792557107515-Rotten_Wood.png",
+      "cannotGet": true,
       "isLimited": true,
       "rarity": "uncommon"
     }
@@ -5864,7 +5865,7 @@
       "hidden": false,
       "image": "media/pet-Icon_Dustin.png",
       "model": "media/models/pet-dustin.glb",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [
         "media/pet-Dustin_Snort_1.wav",
         "media/pet-Dustin_Snort_2.wav",
@@ -5883,7 +5884,7 @@
       "hidden": false,
       "image": "media/pet-Icon_Little_Kei.png",
       "model": "media/models/pet-littlekei.glb",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [
         "media/pet-Little_Kei_Click_1.wav",
         "media/pet-Little_Kei_Click_2.wav",
@@ -5902,7 +5903,7 @@
       "hidden": false,
       "image": "media/pet-Icon_Turkey.png",
       "model": "media/models/pet-turkey.glb",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [
         "media/pet-Turkey_Yelp_1.wav",
         "media/pet-Turkey_Yelp_2.wav",
@@ -6015,7 +6016,7 @@
       "hidden": false,
       "image": "",
       "model": "media/models/pet-dustin.glb",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [
         "media/pet-Dustin_Snort_1.wav",
         "media/pet-Dustin_Snort_2.wav",
@@ -6034,7 +6035,7 @@
       "hidden": false,
       "image": "",
       "model": "media/models/pet-littlekei.glb",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [
         "media/pet-Little_Kei_Click_1.wav",
         "media/pet-Little_Kei_Click_2.wav",
@@ -6053,7 +6054,7 @@
       "hidden": false,
       "image": "",
       "model": "",
-      "modelScale": 1.0,
+      "modelScale": 1,
       "sounds": [],
       "normalColors": [],
       "naturalColors": [],
